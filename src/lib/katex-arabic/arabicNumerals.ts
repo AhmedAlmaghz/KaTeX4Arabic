@@ -54,15 +54,13 @@ export function fromArabicNumerals(input: string): string {
  *   - Decimal separator:  ٫ (U+066B)
  *
  * Example: `1,000.50` → `١٬٠٠٠٫٥٠`
- *
- * Always uses the Arabic-Indic digit set, regardless of the requested style,
- * because the Arabic separators are paired with that set in standard usage.
  */
 export function formatArabicNumber(numStr: string): string {
-  return numStr
-    .replace(/,/g, '٬')
-    .replace(/\./g, '٫')
-    .replace(/[0-9]/g, (d) => ARABIC_INDIC[Number(d)] as string);
+  return formatWithSeparators(numStr, 'arabic');
+}
+
+export function formatWithSeparators(numStr: string, style: Exclude<NumeralStyle, 'latin'>): string {
+  return toArabicNumerals(numStr.replace(/,/g, '٬').replace(/\./g, '٫'), style);
 }
 
 /**
@@ -78,7 +76,7 @@ export function convertNumbersInText(
 
   return text.replace(/\d+(?:[.,]\d+)*/g, (match) => {
     if (formatSeparators) {
-      return formatArabicNumber(match);
+      return formatWithSeparators(match, style);
     }
     return toArabicNumerals(match, style);
   });
