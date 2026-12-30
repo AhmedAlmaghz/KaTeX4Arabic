@@ -21,7 +21,7 @@
 
 import {
   toArabicNumerals,
-  formatArabicNumber,
+  formatWithSeparators,
 } from './arabicNumerals';
 import {
   translateFunctions,
@@ -286,7 +286,7 @@ const TEX_UNIT_PATTERN = /^(?:pt|mm|cm|in|ex|em|mu|px|pc|bp|dd|cc|nd|nc|sp)/;
  */
 function convertNumbersInLatex(
   latex: string,
-  style: NumeralStyle,
+  style: Exclude<NumeralStyle, 'latin'>,
   formatSeparators: boolean,
 ): string {
   // Walk the string and only transform digit runs that are NOT preceded
@@ -324,7 +324,7 @@ function convertNumbersInLatex(
         }
 
         result += formatSeparators
-          ? formatArabicNumber(run)
+          ? formatWithSeparators(run, style)
           : toArabicNumerals(run, style);
         i = j;
         continue;

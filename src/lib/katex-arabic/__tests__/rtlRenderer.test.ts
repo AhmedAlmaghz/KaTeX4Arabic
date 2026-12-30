@@ -16,6 +16,14 @@ import {
 } from '../index';
 
 describe('processLatex', () => {
+  it('keeps Persian digits when formatting LaTeX numbers', () => {
+    const input = '1,234.50+67';
+    expect(processLatex(input, { numerals: 'extended', formatNumbers: true }))
+      .toBe('۱٬۲۳۴٫۵۰+۶۷');
+    expect(processLatex(input, { numerals: 'extended', formatNumbers: false }))
+      .toBe('۱,۲۳۴.۵۰+۶۷');
+  });
+
   it('produces a non-empty string for valid input', () => {
     const result = processLatex('\\sin(x) + 1');
     expect(result.length).toBeGreaterThan(0);

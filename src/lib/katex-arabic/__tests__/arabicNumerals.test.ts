@@ -101,3 +101,8 @@ describe('isArabicDigit', () => {
     expect(isArabicDigit('a')).toBe(false);
   });
 });
+
+it('keeps Persian digits when formatting separators', () => {
+  expect(convertNumbersInText('1,234.50', 'extended')).toBe('۱٬۲۳۴٫۵۰');
+  expect(convertNumbersInText('1,234.50', 'extended', false)).toBe('۱,۲۳۴.۵۰');
+});
